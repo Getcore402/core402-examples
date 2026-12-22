@@ -40,4 +40,6 @@ if __name__ == "__main__":
     }
     data = fetch_protected_data(target, selectors=css_selectors)
     if data:
+        if data.get("has_missing_selectors"):
+            print(f"[!] Warning: missing selectors detected: {data.get('missing_selectors', [])}")
         print(json.dumps(data, indent=2, ensure_ascii=False))
